@@ -1,0 +1,312 @@
+/* src/features/Hero.css — Premium Light Blue Theme */
+
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 80px;
+  background: linear-gradient(160deg, #e8f0fe 0%, #f0f4f8 40%, #ffffff 100%);
+}
+
+/* WebGL Canvas Layer */
+.hero-canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.35;
+}
+
+/* Gradient overlay for smooth transition to next section */
+.hero-gradient-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(to top, #f0f4f8 0%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
+  gap: 4rem;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  min-height: calc(100vh - 120px);
+  padding: 80px 0 40px;
+  pointer-events: none;
+}
+
+.hero-content-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 1.5rem;
+  max-width: 680px;
+  pointer-events: auto;
+}
+
+.hero-canvas-right {
+  width: 100%;
+  height: 520px;
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Badge */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-royal);
+  background: rgba(30, 64, 175, 0.08);
+  border: 1px solid rgba(30, 64, 175, 0.2);
+  margin-bottom: 0.5rem;
+  box-shadow: 0 2px 10px rgba(30, 64, 175, 0.08);
+}
+
+.hero-badge-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+  animation: hero-pulse 2s infinite;
+}
+
+@keyframes hero-pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+  }
+
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+  }
+
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+/* Hero Title */
+.hero-title {
+  font-size: clamp(2.5rem, 3.8vw, 4.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--color-navy);
+  font-weight: 800;
+}
+
+/* Sub-headline */
+.hero-subtitle {
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  max-width: 580px;
+}
+
+/* CTA row */
+.hero-actions {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 0.8rem;
+}
+
+/* Primary button */
+.btn-primary {
+  padding: 0.9rem 2.2rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-royal) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(30, 64, 175, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  box-shadow: 0 12px 32px rgba(30, 64, 175, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-3px);
+}
+
+/* Secondary button */
+.btn-secondary {
+  padding: 0.9rem 2.2rem;
+  border-radius: var(--radius-pill);
+  background: rgba(30, 64, 175, 0.06);
+  color: var(--color-navy);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1.5px solid rgba(30, 64, 175, 0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(30, 64, 175, 0.1);
+  border-color: rgba(30, 64, 175, 0.4);
+  box-shadow: 0 6px 20px rgba(30, 64, 175, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+
+/* =========================================
+   LAPTOP / SMALL DESKTOP
+   1024px - 1295px
+========================================= */
+
+@media (max-width: 1295px) {
+  .hero-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    padding-left: 5%;
+    padding-right: 5%;
+    align-items: center;
+  }
+
+  .hero-content-left {
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .hero-content-left h1 {
+    font-size: clamp(38px, 4vw, 52px);
+    line-height: 1.15;
+  }
+
+  .hero-content-left p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .hero-canvas-right {
+    width: 100%;
+    height: 420px;
+  }
+}
+
+
+/* =========================================
+   TABLET / SMALL LAPTOP
+   768px - 1024px
+========================================= */
+
+@media (max-width: 1024px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+    padding: 110px 6% 40px;
+  }
+
+  .hero-content-left {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-content-left h1 {
+    font-size: clamp(38px, 5.5vw, 54px);
+    line-height: 1.15;
+  }
+
+  .hero-content-left p {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-canvas-right {
+    width: 100%;
+    height: 400px;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+   768px AND BELOW
+========================================= */
+
+@media (max-width: 768px) {
+  .hero-container {
+    padding: 90px 5% 30px;
+    gap: 1.5rem;
+  }
+
+  .hero-content-left {
+    width: 100%;
+    max-width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-content-left h1 {
+    font-size: clamp(32px, 7vw, 44px);
+    line-height: 1.2;
+  }
+
+  .hero-content-left p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .hero-canvas-right {
+    width: 100%;
+    height: 300px;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+   480px AND BELOW
+========================================= */
+
+@media (max-width: 480px) {
+  .hero-container {
+    padding: 80px 20px 25px;
+    gap: 1rem;
+  }
+
+  .hero-content-left h1 {
+    font-size: 32px;
+  }
+
+  .hero-content-left p {
+    font-size: 14px;
+  }
+
+  .hero-canvas-right {
+    height: 260px;
+  }
+}

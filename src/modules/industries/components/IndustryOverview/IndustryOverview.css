@@ -1,0 +1,206 @@
+/* src/modules/industries/components/IndustryOverview/IndustryOverview.css — Premium Light Theme */
+
+.ind-overview-section {
+  padding: 6rem 0;
+  background-color: #f8faff;
+  position: relative;
+  overflow: hidden;
+}
+
+.ind-section-tag {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.75rem;
+  color: var(--color-royal);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.85rem;
+  background: rgba(30, 64, 175, 0.08);
+  border: 1px solid rgba(30, 64, 175, 0.18);
+  padding: 0.35rem 0.95rem;
+  border-radius: 100px;
+}
+
+.ind-overview-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 3.5rem auto;
+}
+
+.ind-overview-title {
+  font-size: clamp(2rem, 3.5vw, 2.85rem);
+  font-weight: 800;
+  color: var(--color-navy);
+  letter-spacing: -0.025em;
+  margin-bottom: 1.25rem;
+  line-height: 1.2;
+}
+
+.ind-overview-lead {
+  font-size: 1.08rem;
+  color: var(--color-text-muted);
+  line-height: 1.75;
+}
+
+.ind-overview-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: stretch;
+}
+
+/* Stats Bento Grid */
+.ind-overview-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.ind-stat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2.8rem 1.5rem;
+  text-align: center;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(30, 64, 175, 0.05);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  height: 100%;
+}
+
+.ind-stat-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(30, 64, 175, 0.25);
+  box-shadow: 0 12px 32px rgba(30, 64, 175, 0.12);
+}
+
+.ind-stat-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(30, 64, 175, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.ind-stat-card:hover .ind-stat-glow {
+  opacity: 1;
+}
+
+.ind-stat-value {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.03em;
+  font-family: var(--font-heading);
+  background: var(--gradient-hero);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ind-stat-label {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+/* Bullet list Card */
+.ind-overview-bullets {
+  padding: 2.8rem;
+  border-radius: 18px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(30, 64, 175, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ind-bullets-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  margin-bottom: 1.8rem;
+  border-bottom: 1.5px solid #f1f5f9;
+  padding-bottom: 0.85rem;
+  letter-spacing: -0.02em;
+}
+
+.ind-bullets-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.ind-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.ind-bullet-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(30, 64, 175, 0.08);
+  color: var(--color-royal);
+  flex-shrink: 0;
+  border: 1px solid rgba(30, 64, 175, 0.18);
+}
+
+.ind-bullet-icon {
+  stroke-width: 2.5px;
+}
+
+.ind-bullet-text {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  padding-top: 0.1rem;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .ind-overview-content-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .ind-overview-section {
+    padding: 4rem 0;
+  }
+
+  .ind-overview-bullets {
+    padding: 2rem 1.5rem;
+  }
+
+  .ind-stat-card {
+    padding: 2rem 1rem;
+  }
+
+  .ind-stat-value {
+    font-size: 2.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ind-stat-card:hover {
+    transform: none !important;
+  }
+}

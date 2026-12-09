@@ -1,0 +1,248 @@
+/* BlogContent.css — Enterprise Light Blue & White Theme (Full JSX Class Coverage) */
+
+.blog-rich-content {
+  color: var(--color-text-muted);
+  font-size: 1.03rem;
+  line-height: 1.82;
+  text-align: left;
+}
+
+.blog-heading {
+  color: var(--color-navy);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  margin-top: 2.35rem;
+  margin-bottom: 0.95rem;
+}
+
+.blog-heading:first-child {
+  margin-top: 0;
+}
+
+.blog-heading.h2 {
+  font-size: 1.68rem;
+  border-bottom: 1.5px solid #e2e8f0;
+  padding-bottom: 0.5rem;
+}
+
+.blog-heading.h3 {
+  font-size: 1.32rem;
+  margin-top: 1.85rem;
+}
+
+.blog-heading.h4 {
+  font-size: 1.12rem;
+  color: var(--color-royal);
+}
+
+.blog-paragraph {
+  color: var(--color-text-muted);
+  margin: 0 0 1.35rem 0;
+  line-height: 1.82;
+}
+
+.blog-list {
+  padding-left: 1.5rem;
+  margin: 0 0 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.blog-list li {
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.blog-list li::marker {
+  color: var(--color-royal);
+  font-weight: 700;
+}
+
+/* Blockquote */
+.blog-blockquote {
+  position: relative;
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  border-left: 4px solid var(--color-royal);
+  padding: 1.25rem 1.5rem;
+  background: #f0f6ff;
+  border-radius: 0 14px 14px 0;
+  margin: 1.75rem 0;
+}
+
+.quote-mark {
+  font-family: Georgia, serif;
+  font-size: 2.6rem;
+  line-height: 0.8;
+  color: var(--color-royal);
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
+.blog-blockquote p {
+  color: var(--color-navy);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Callouts */
+.blog-callout {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  margin: 1.65rem 0;
+  border-radius: 14px;
+  border: 1.5px solid #bfdbfe;
+  background: #eff6ff;
+}
+
+.blog-callout .callout-indicator {
+  width: 4px;
+  border-radius: 4px;
+  background: var(--color-royal);
+  flex-shrink: 0;
+}
+
+.blog-callout.warning {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.blog-callout.warning .callout-indicator {
+  background: #d97706;
+}
+
+.blog-callout.tip,
+.blog-callout.success {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.blog-callout.tip .callout-indicator,
+.blog-callout.success .callout-indicator {
+  background: #059669;
+}
+
+.blog-callout.danger {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.blog-callout.danger .callout-indicator {
+  background: #dc2626;
+}
+
+.callout-text {
+  margin: 0;
+  color: var(--color-navy);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  font-weight: 500;
+}
+
+/* Tables */
+.blog-table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.75rem 0;
+  border-radius: 14px;
+  border: 1.5px solid #dbeafe;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.blog-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.blog-table th,
+.blog-table td {
+  padding: 0.9rem 1.15rem;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.blog-table th {
+  background: #eff6ff;
+  color: var(--color-navy);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.blog-table td {
+  color: var(--color-text-muted);
+}
+
+.blog-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Inline Figures */
+.blog-figure {
+  margin: 2rem 0;
+}
+
+.blog-inline-img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: var(--shadow-sm);
+  display: block;
+}
+
+.blog-figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.84rem;
+  color: var(--color-text-light);
+  text-align: center;
+}
+
+/* Code Blocks */
+.blog-code-container {
+  margin: 1.75rem 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid #dbeafe;
+  background: #f8faff;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 1rem;
+  background: #eff6ff;
+  border-bottom: 1px solid #dbeafe;
+}
+
+.code-lang {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-royal);
+}
+
+.blog-pre {
+  margin: 0;
+  padding: 1.15rem 1.3rem;
+  overflow-x: auto;
+  font-family: 'Fira Code', Consolas, monospace;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--color-navy);
+}

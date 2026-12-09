@@ -1,0 +1,305 @@
+/* src/modules/industries/components/IndustryApp/IndustryApp.css — Premium Light Theme */
+
+.ind-app-section {
+  padding: 6rem 0;
+  background-color: #f8faff;
+  position: relative;
+  overflow: hidden;
+}
+
+.ind-app-container {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 4.5rem;
+  align-items: center;
+}
+
+/* LEFT COLUMN: Texts and Features */
+.ind-app-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.ind-app-title {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: var(--color-navy);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.ind-app-subtitle {
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  color: var(--color-royal);
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.ind-app-desc {
+  font-size: 1.02rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.ind-app-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  width: 100%;
+}
+
+.ind-app-feature-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 1.2rem 1.5rem;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(30, 64, 175, 0.05);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ind-app-feature-card:hover {
+  transform: translateX(4px);
+  border-color: rgba(30, 64, 175, 0.25);
+  box-shadow: 0 10px 28px rgba(30, 64, 175, 0.1);
+}
+
+.ind-app-feat-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(30, 64, 175, 0.08);
+  color: var(--color-royal);
+  border: 1.5px solid rgba(30, 64, 175, 0.18);
+  flex-shrink: 0;
+}
+
+.ind-app-feat-details h4 {
+  font-size: 1.02rem;
+  color: var(--color-navy);
+  margin-bottom: 0.3rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.ind-app-feat-details p {
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* RIGHT COLUMN: Mobile Phone Mockups */
+.ind-app-visuals {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 550px;
+}
+
+.app-glow-bubble {
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  background: radial-gradient(circle, rgba(30, 64, 175, 0.08) 0%, transparent 60%);
+  filter: blur(40px);
+  z-index: 1;
+}
+
+.phone-mockup-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  z-index: 2;
+}
+
+/* Device Shells */
+.phone-device {
+  position: absolute;
+  border-radius: 40px;
+  background: #0f172a;
+  box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.35), 0 0 40px rgba(30, 64, 175, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 22px;
+  background: #000000;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+  z-index: 10;
+}
+
+.phone-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem 1rem 1rem;
+  font-family: var(--font-heading);
+  color: #ffffff;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 1rem;
+  margin-top: 0.5rem;
+}
+
+.app-logo {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pulse-green-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #22c55e;
+  border-radius: 50%;
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0%   { transform: scale(0.8); opacity: 0.5; }
+  50%  { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.8); opacity: 0.5; }
+}
+
+.status-label {
+  font-size: 0.65rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Primary Phone Position */
+.primary-phone {
+  width: 250px;
+  height: 480px;
+  left: 10%;
+  top: 5%;
+  border: 8px solid #1e293b;
+  z-index: 4;
+}
+
+.app-notification-card {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.notif-bell {
+  color: #ef4444;
+}
+
+.notif-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.notif-text strong {
+  font-size: 0.75rem;
+  color: #ffffff;
+}
+
+.notif-text span {
+  font-size: 0.65rem;
+  color: #cbd5e1;
+}
+
+.app-telemetry-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-item .val {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #60a5fa;
+}
+
+.stat-item .lbl {
+  font-size: 0.6rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+/* Secondary phone */
+.secondary-phone {
+  width: 190px;
+  height: 360px;
+  right: 5%;
+  bottom: 8%;
+  border: 6px solid #1e293b;
+  z-index: 2;
+  opacity: 0.88;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .ind-app-container {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+  .ind-app-visuals {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .ind-app-title { font-size: 1.8rem; }
+  .ind-app-visuals { height: 480px; }
+  .primary-phone { left: 5%; width: 220px; height: 420px; }
+  .secondary-phone { right: 2%; width: 150px; height: 280px; }
+}

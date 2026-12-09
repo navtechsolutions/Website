@@ -1,0 +1,210 @@
+/* ContactBanner.css — Premium Light Theme */
+
+.contact-banner-section {
+  padding: 60px 0 80px;
+  background: #ffffff;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   BANNER CARD — Full-width with rounded corners
+   ============================================================ */
+.contact-banner-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+}
+
+/* Background image — fleet/road visual */
+.banner-bg-image {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/blog/fleet-management.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+  transition: transform 0.6s ease;
+}
+
+.contact-banner-card:hover .banner-bg-image {
+  transform: scale(1.03);
+}
+
+/* Dark gradient overlay for text readability */
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(10, 15, 40, 0.88) 0%,
+    rgba(15, 23, 60, 0.75) 50%,
+    rgba(10, 15, 40, 0.65) 100%
+  );
+  z-index: 1;
+}
+
+/* Content sits above overlay */
+.banner-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+  padding: 48px 52px;
+}
+
+/* ============================================================
+   LEFT: Text Content
+   ============================================================ */
+.banner-left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 520px;
+}
+
+.banner-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #60a5fa;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: rgba(96, 165, 250, 0.15);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  width: fit-content;
+}
+
+.banner-heading {
+  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.banner-subtext {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ============================================================
+   RIGHT: CTA Buttons
+   ============================================================ */
+.banner-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+.banner-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.9rem 2.2rem;
+  border-radius: 100px;
+  background: #ffffff;
+  color: var(--color-navy);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  transition: all 0.35s ease;
+  white-space: nowrap;
+}
+
+.banner-cta-primary:hover {
+  background: #f0f4f8;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  transform: translateY(-3px);
+}
+
+.banner-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.75rem 1.8rem;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  transition: all 0.35s ease;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+}
+
+.banner-cta-secondary:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .banner-content {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 40px 40px;
+    gap: 2rem;
+  }
+  .banner-right {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-banner-section {
+    padding: 40px 0 60px;
+  }
+  .banner-content {
+    padding: 32px 28px;
+  }
+  .banner-heading {
+    font-size: 1.5rem;
+  }
+  .banner-cta-primary,
+  .banner-cta-secondary {
+    padding: 0.75rem 1.6rem;
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-banner-card {
+    border-radius: 16px;
+  }
+  .banner-content {
+    padding: 28px 20px;
+  }
+  .banner-right {
+    flex-direction: column;
+    width: 100%;
+  }
+  .banner-cta-primary,
+  .banner-cta-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}

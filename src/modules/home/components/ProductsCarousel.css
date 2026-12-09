@@ -1,0 +1,455 @@
+
+/* =========================================
+   PRODUCTS CAROUSEL SECTION
+========================================= */
+
+.products-carousel-section {
+  width: 100%;
+  padding: 100px 6%;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.prod-layout {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: 60px;
+}
+
+/* =========================================
+   LEFT CONTENT
+========================================= */
+
+.prod-content {
+  max-width: 470px;
+}
+
+.prod-eyebrow {
+  display: inline-block;
+  color: #2878e5;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.prod-content h2 {
+  color: #142b4a;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.15;
+  font-weight: 750;
+  letter-spacing: -1.5px;
+  margin: 0 0 24px;
+}
+
+.prod-content h2 span {
+  color: #3985ed;
+}
+
+.prod-content p {
+  color: #687b91;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0 0 32px;
+}
+
+.prod-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+
+  padding: 15px 23px;
+  border-radius: 10px;
+
+  background: #2878e5;
+  color: #ffffff;
+  text-decoration: none;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  box-shadow: 0 8px 22px rgba(40, 120, 229, 0.2);
+  transition: background 0.3s ease, transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.prod-explore-btn:hover {
+  background: #1768d5;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(40, 120, 229, 0.28);
+}
+
+.prod-explore-btn span {
+  font-size: 19px;
+  transition: transform 0.3s ease;
+}
+
+.prod-explore-btn:hover span {
+  transform: translateX(4px);
+}
+
+/* =========================================
+   TWO CAROUSELS WRAPPER
+========================================= */
+
+.prod-carousels-wrapper {
+  width: 100%;
+  height: 490px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+
+  overflow: hidden;
+}
+
+/* =========================================
+   CAROUSEL VIEWPORT
+========================================= */
+
+.prod-carousel-right {
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+
+  border-radius: 18px;
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+.prod-carousel-viewport {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* =========================================
+   CAROUSEL TRACK
+========================================= */
+
+.prod-carousel-track {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+
+  will-change: transform;
+}
+
+/* Bottom to top */
+.prod-scroll-up {
+  animation: prodScrollUp 26s linear infinite;
+}
+
+/* Top to bottom */
+.prod-scroll-down {
+  animation: prodScrollDown 30s linear infinite;
+}
+
+/* Pause both carousels on hover */
+.prod-carousel-right:hover .prod-carousel-track {
+  animation-play-state: paused;
+}
+
+/* Smooth continuous movement */
+@keyframes prodScrollUp {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes prodScrollDown {
+  from {
+    transform: translateY(-50%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   PRODUCT CARD
+========================================= */
+
+.prod-card {
+  width: 100%;
+  min-height: 105px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px;
+
+  background: #ffffff;
+  border: 1px solid #e9eff7;
+  border-radius: 14px;
+
+  text-decoration: none;
+  color: #172c47;
+
+  box-shadow: 0 5px 18px rgba(32, 67, 110, 0.06);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.prod-card:hover {
+  transform: scale(1.025);
+  border-color: #b9d5fa;
+  box-shadow: 0 12px 28px rgba(32, 90, 160, 0.13);
+}
+
+/* =========================================
+   PRODUCT IMAGE
+========================================= */
+
+.prod-card-image {
+  width: 75px;
+  height: 75px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px;
+  border-radius: 10px;
+  background: #f4f8fd;
+}
+
+.prod-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* =========================================
+   PRODUCT INFORMATION
+========================================= */
+
+.prod-card-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.prod-card-info h3 {
+  color: #1c3452;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+
+.prod-card-badge {
+  display: inline-block;
+  padding: 4px 8px;
+
+  color: #2878e5;
+  background: #edf5ff;
+
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* =========================================
+   CARD ARROW
+========================================= */
+
+.prod-card-arrow {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #7b91ac;
+  background: #f3f7fc;
+  border-radius: 50%;
+
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.prod-card:hover .prod-card-arrow {
+  color: #ffffff;
+  background: #2878e5;
+  transform: translate(2px, -2px);
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+  .products-carousel-section {
+    padding: 80px 5%;
+  }
+
+  .prod-layout {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .prod-content {
+    max-width: 650px;
+  }
+
+  .prod-carousels-wrapper {
+    height: 450px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .products-carousel-section {
+    padding: 65px 5%;
+  }
+
+  .prod-layout {
+    gap: 35px;
+  }
+
+  .prod-content h2 {
+    font-size: 35px;
+  }
+
+  .prod-content p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .prod-carousels-wrapper {
+    height: 390px;
+    gap: 10px;
+  }
+
+  .prod-card {
+    min-height: 90px;
+    padding: 9px;
+    gap: 8px;
+    border-radius: 11px;
+  }
+
+  .prod-card-image {
+    width: 52px;
+    height: 58px;
+    padding: 4px;
+  }
+
+  .prod-card-info h3 {
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+
+  .prod-card-badge {
+    font-size: 8px;
+    padding: 3px 5px;
+  }
+
+  .prod-card-arrow {
+    width: 19px;
+    height: 19px;
+    font-size: 10px;
+  }
+
+  .prod-carousel-track {
+    gap: 12px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .prod-carousel-track {
+    animation: none;
+  }
+
+  .prod-card,
+  .prod-explore-btn,
+  .prod-card-arrow {
+    transition: none;
+  }
+}
+
+
+/* =========================================
+   MOBILE: SHOW ONLY ONE CAROUSEL
+========================================= */
+
+@media (max-width: 600px) {
+
+  .prod-carousels-wrapper {
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: 360px;
+    height: 390px;
+    margin: 0 auto;
+    gap: 0;
+  }
+
+  /* Hide the second carousel on mobile */
+  .prod-carousel-right:nth-child(2) {
+    display: none;
+  }
+
+  /* Make the first carousel properly aligned */
+  .prod-carousel-right:first-child {
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+  }
+
+  .prod-carousel-viewport {
+    width: 100%;
+    height: 100%;
+  }
+
+  .prod-carousel-track {
+    width: 100%;
+  }
+
+  .prod-card {
+    width: 100%;
+    min-height: 90px;
+  }
+}

@@ -1,0 +1,140 @@
+/* src/modules/industries/components/IndustryAddon/IndustryAddon.css — Premium Light Theme */
+
+.ind-addon-section {
+  padding: 6rem 0;
+  background-color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.ind-addon-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 4rem auto;
+}
+
+.ind-addon-title {
+  font-size: clamp(2rem, 3.5vw, 2.85rem);
+  font-weight: 800;
+  margin-bottom: 1.25rem;
+  color: var(--color-navy);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.ind-addon-subtitle {
+  font-size: 1.08rem;
+  color: var(--color-text-muted);
+  line-height: 1.75;
+}
+
+.ind-addon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+}
+
+.ind-addon-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(30, 64, 175, 0.05);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  height: 100%;
+}
+
+.ind-addon-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(30, 64, 175, 0.25);
+  box-shadow: 0 16px 36px rgba(30, 64, 175, 0.12);
+}
+
+/* Card Top Image Showcase */
+.addon-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/10;
+  background: linear-gradient(135deg, #f8faff 0%, #eef3fb 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1.5px solid #e8eef5;
+}
+
+.addon-glow-point {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(30, 64, 175, 0.08) 0%, transparent 60%);
+  filter: blur(15px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.addon-hardware-image {
+  width: 60%;
+  height: auto;
+  max-height: 160px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 25px rgba(30, 64, 175, 0.15));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+}
+
+.ind-addon-card:hover .addon-hardware-image {
+  transform: scale(1.08) rotate(1deg);
+}
+
+/* Card Bottom Info Details */
+.addon-info {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  flex: 1;
+  position: relative;
+}
+
+.addon-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(30, 64, 175, 0.08);
+  color: var(--color-royal);
+  margin-bottom: 1.2rem;
+  border: 1.5px solid rgba(30, 64, 175, 0.18);
+}
+
+.addon-card-title {
+  font-size: 1.2rem;
+  color: var(--color-navy);
+  margin-bottom: 0.6rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.addon-card-desc {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .ind-addon-grid {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+  .addon-info {
+    padding: 1.5rem;
+  }
+}

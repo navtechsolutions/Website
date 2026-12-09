@@ -1,0 +1,381 @@
+/* src/features/FleetIntelligence.css — Premium Light Blue Theme */
+
+.fleet-command-section {
+  position: relative;
+  padding: 60px 0 70px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Light Background Decorative Grid */
+.fleet-grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.telemetry-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(30, 64, 175, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 64, 175, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 30% 50%, black 10%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle at 30% 50%, black 10%, transparent 70%);
+  opacity: 0.6;
+}
+
+/* Soft ambient glows */
+.bloom-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.08;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.bloom-blue {
+  top: 10%;
+  left: 2%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #3b82f6, transparent 70%);
+  animation: floatAmbientBlue 18s infinite alternate ease-in-out;
+}
+
+.bloom-emerald {
+  bottom: 8%;
+  right: 8%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #60a5fa, transparent 70%);
+  animation: floatAmbientEmerald 22s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes floatAmbientBlue {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(12px, -12px) scale(1.02); }
+}
+
+@keyframes floatAmbientEmerald {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-12px, 12px) scale(1.03); }
+}
+
+/* -----------------------------------------------
+   GRID CONTAINER
+   ----------------------------------------------- */
+.fleet-grid-container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 6rem;
+  align-items: center;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* -----------------------------------------------
+   LEFT COLUMN: Device Showcase
+   ----------------------------------------------- */
+.fleet-showcase-left {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.device-mockup-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 16 / 10.8;
+  border-radius: var(--radius-xl);
+  padding: 0.3rem;
+  background: linear-gradient(135deg, rgba(30, 64, 175, 0.08), rgba(255, 255, 255, 0.5));
+  box-shadow:
+    0 24px 60px rgba(30, 64, 175, 0.12),
+    0 4px 16px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  border: 1px solid rgba(30, 64, 175, 0.1);
+  overflow: hidden;
+  animation: floatMockup 8s ease-in-out infinite;
+}
+
+@keyframes floatMockup {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50%       { transform: translate(0, -6px) rotate(0.15deg); }
+}
+
+.glass-bevel-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, transparent 40%, transparent 60%, rgba(255, 255, 255, 0.2) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  z-index: 2;
+}
+
+.showcase-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+  z-index: 1;
+  position: relative;
+}
+
+/* Hologram scan line */
+.hologram-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgba(30, 64, 175, 0.5), rgba(37, 99, 235, 0.6), transparent);
+  opacity: 0.5;
+  z-index: 3;
+  animation: scanOverlay 5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes scanOverlay {
+  0%   { transform: translateY(0); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(290px); opacity: 0; }
+}
+
+.hologram-ping-1,
+.hologram-ping-2 {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  z-index: 4;
+  animation: pingGlow 3.5s infinite ease-in-out;
+}
+
+.hologram-ping-1 {
+  top: 45%;
+  left: 32%;
+  background: var(--color-royal);
+  box-shadow: 0 0 10px rgba(30, 64, 175, 0.5);
+}
+
+.hologram-ping-2 {
+  top: 25%;
+  left: 78%;
+  background: #3b82f6;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+  animation-duration: 4.5s;
+  animation-delay: 1s;
+}
+
+@keyframes pingGlow {
+  0%   { transform: scale(0.95); opacity: 0.6; }
+  50%  { transform: scale(1.1);  opacity: 0.8; }
+  100% { transform: scale(0.95); opacity: 0.6; }
+}
+
+/* -----------------------------------------------
+   RIGHT COLUMN: Content
+   ----------------------------------------------- */
+.fleet-info-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.fleet-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-royal);
+  background: rgba(30, 64, 175, 0.07);
+  border: 1px solid rgba(30, 64, 175, 0.18);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.badge-icon {
+  animation: badgeSpin 7s linear infinite;
+  color: var(--color-royal);
+}
+
+@keyframes badgeSpin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.fleet-title {
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--color-navy);
+  font-weight: 800;
+}
+
+.fleet-description {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  max-width: 520px;
+}
+
+/* 2×2 Diagnostics grid */
+.diagnostics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1.6rem;
+  margin: 0.5rem 0;
+  width: 100%;
+}
+
+.diag-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.diag-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid transparent;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.diag-item:hover .diag-icon-box {
+  transform: scale(1.06);
+}
+
+.diag-text h4 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: 0.14rem;
+  letter-spacing: -0.01em;
+}
+
+.diag-text p {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+/* Icon Box Color Themes */
+.blue-theme {
+  color: var(--color-royal);
+  background: rgba(30, 64, 175, 0.07);
+  border-color: rgba(30, 64, 175, 0.15);
+}
+
+.emerald-theme {
+  color: #059669;
+  background: rgba(5, 150, 105, 0.07);
+  border-color: rgba(5, 150, 105, 0.15);
+}
+
+.purple-theme {
+  color: #7c3aed;
+  background: rgba(124, 58, 237, 0.07);
+  border-color: rgba(124, 58, 237, 0.15);
+}
+
+.amber-theme {
+  color: #d97706;
+  background: rgba(217, 119, 6, 0.07);
+  border-color: rgba(217, 119, 6, 0.15);
+}
+
+/* CTA button */
+.fleet-btn-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.8rem;
+  border-radius: var(--radius-pill);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: var(--gradient-main);
+  border: none;
+  box-shadow: 0 6px 20px rgba(30, 64, 175, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.fleet-btn-cta:hover {
+  box-shadow: 0 10px 28px rgba(30, 64, 175, 0.42);
+  transform: translateY(-2px);
+}
+
+.arrow-icon {
+  transition: transform 0.3s ease;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.fleet-btn-cta:hover .arrow-icon {
+  transform: translate(3px, -2px);
+  color: #fff;
+}
+
+/* -----------------------------------------------
+   RESPONSIVE
+   ----------------------------------------------- */
+@media (max-width: 1024px) {
+  .fleet-command-section {
+    padding: 50px 0;
+  }
+  .fleet-grid-container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+    max-width: 620px;
+  }
+  .fleet-info-right {
+    align-items: center;
+  }
+  .fleet-showcase-left {
+    order: -1;
+  }
+  .device-mockup-wrapper {
+    max-width: 420px;
+  }
+  .diagnostics-grid {
+    text-align: left;
+    gap: 0.8rem 1.2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .fleet-grid-container {
+    gap: 2rem;
+  }
+  .device-mockup-wrapper {
+    max-width: 100%;
+  }
+  .diagnostics-grid {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+}

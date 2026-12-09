@@ -1,0 +1,442 @@
+/* src/modules/products/components/ProductTabs/ProductTabs.css — Premium Light Theme */
+
+.prod-tabs-section {
+  position: relative;
+  width: 100%;
+  padding: 5.5rem 0;
+  background: linear-gradient(180deg, #f0f4f8 0%, #ffffff 100%);
+  min-height: 550px;
+}
+
+/* Tabs Navigation Bar */
+.tabs-nav-wrapper {
+  max-width: 820px;
+  margin: 0 auto 3.5rem auto;
+  border-radius: 100px;
+  padding: 0.4rem;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(30, 64, 175, 0.06);
+}
+
+.tabs-nav-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
+  position: relative;
+  width: 100%;
+}
+
+.tab-nav-btn {
+  position: relative;
+  padding: 0.85rem 1rem;
+  color: var(--color-text-muted);
+  border-radius: 100px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  z-index: 2;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.tab-nav-btn:hover {
+  color: var(--color-navy);
+}
+
+.tab-nav-btn.active {
+  color: #ffffff;
+}
+
+.tab-btn-icon-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.active-tab-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-royal) 100%);
+  border-radius: 100px;
+  z-index: -1;
+  box-shadow: 0 4px 16px rgba(30, 64, 175, 0.3);
+}
+
+/* Viewport content wrappers */
+.tab-body-viewport {
+  width: 100%;
+  position: relative;
+  min-height: 350px;
+}
+
+.tab-pane-content {
+  width: 100%;
+}
+
+/* Features Bullets grid */
+.features-bullets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.bullet-item-card {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.6rem;
+  border-radius: 16px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(30, 64, 175, 0.05);
+  transition: all 0.3s ease;
+}
+
+.bullet-item-card:hover {
+  border-color: rgba(30, 64, 175, 0.25);
+  box-shadow: 0 10px 28px rgba(30, 64, 175, 0.1);
+  transform: translateY(-2px);
+}
+
+.bullet-icon-wrapper {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(30, 64, 175, 0.08);
+  color: var(--color-royal);
+  flex-shrink: 0;
+  border: 1.5px solid rgba(30, 64, 175, 0.18);
+}
+
+.bullet-details h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: 0.35rem;
+}
+
+.bullet-details p {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Technical Specification table */
+.specs-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(30, 64, 175, 0.05);
+}
+
+.specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.specs-table th, .specs-table td {
+  padding: 1.15rem 1.5rem;
+  border-bottom: 1.5px solid #f1f5f9;
+  font-size: 0.92rem;
+}
+
+.specs-table th {
+  background: #f8faff;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-navy);
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.specs-table tr:last-child td {
+  border-bottom: none;
+}
+
+.spec-param-name {
+  color: var(--color-navy);
+  font-weight: 600;
+  width: 35%;
+  background: #fafcff;
+}
+
+.spec-param-value {
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+}
+
+.specs-table tr:hover td {
+  background: #f8faff;
+}
+
+/* Application Cards Grid */
+.apps-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.app-card {
+  padding: 1.6rem;
+  border-radius: 16px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(30, 64, 175, 0.05);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: all 0.3s ease;
+}
+
+.app-card:hover {
+  border-color: rgba(30, 64, 175, 0.25);
+  box-shadow: 0 10px 28px rgba(30, 64, 175, 0.1);
+  transform: translateY(-3px);
+}
+
+.app-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.app-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(30, 64, 175, 0.08);
+  color: var(--color-royal);
+  border: 1.5px solid rgba(30, 64, 175, 0.18);
+  flex-shrink: 0;
+}
+
+.app-card-header h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin: 0;
+}
+
+.app-card-desc {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.app-card-footer {
+  width: 100%;
+}
+
+.app-card-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-royal);
+  background: rgba(30, 64, 175, 0.08);
+  border: 1px solid rgba(30, 64, 175, 0.18);
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+}
+
+/* Downloads Layout Grid */
+.downloads-grid-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.download-card {
+  padding: 1.8rem;
+  border-radius: 16px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(30, 64, 175, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  align-items: flex-start;
+  transition: all 0.3s ease;
+}
+
+.download-card:hover {
+  border-color: rgba(30, 64, 175, 0.25);
+  box-shadow: 0 10px 28px rgba(30, 64, 175, 0.1);
+  transform: translateY(-2px);
+}
+
+.download-info-section {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.download-doc-icon {
+  color: var(--color-royal);
+  flex-shrink: 0;
+  padding-top: 0.15rem;
+}
+
+.download-text-details h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: 0.35rem;
+}
+
+.download-text-details p {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+}
+
+.file-size-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-royal);
+  background: rgba(30, 64, 175, 0.08);
+  border: 1px solid rgba(30, 64, 175, 0.15);
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+}
+
+.download-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.btn-download-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-royal) 100%);
+  padding: 0.65rem 1.4rem;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(30, 64, 175, 0.25);
+  transition: all 0.3s ease;
+}
+
+.btn-download-action:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(30, 64, 175, 0.38);
+}
+
+.btn-preview-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-royal);
+  background: #f0f6ff;
+  padding: 0.62rem 1.25rem;
+  border-radius: 100px;
+  border: 1.5px solid rgba(30, 64, 175, 0.2);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.btn-preview-action:hover {
+  background: #e0edff;
+  border-color: var(--color-royal);
+  transform: translateY(-1px);
+}
+
+/* Responsive configurations */
+@media (max-width: 1024px) {
+  .apps-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .tabs-nav-wrapper {
+    border-radius: 16px;
+    padding: 0.3rem;
+  }
+
+  .tabs-nav-list {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .tab-nav-btn {
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    justify-content: flex-start;
+  }
+
+  .active-tab-indicator {
+    border-radius: 10px;
+  }
+
+  .features-bullets-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .downloads-grid-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-param-name {
+    width: 45%;
+  }
+}
+
+@media (max-width: 500px) {
+  .apps-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .download-info-section {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .btn-download-action,
+  .btn-preview-action {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,261 @@
+/* src/modules/products/components/ProductFeatures/ProductFeatures.css — Premium Light Theme */
+
+.prod-features-section {
+  position: relative;
+  width: 100%;
+  padding: 6.5rem 0;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.features-grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.telemetry-grid-pattern {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(30, 64, 175, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 64, 175, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center center;
+}
+
+.glow-point {
+  position: absolute;
+  width: 40vw;
+  height: 40vw;
+  filter: blur(90px);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.glow-left {
+  top: 15%;
+  left: -15%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+}
+
+.glow-right {
+  bottom: 10%;
+  right: -15%;
+  background: radial-gradient(circle, rgba(30, 64, 175, 0.06) 0%, transparent 70%);
+}
+
+.features-header {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 4.5rem auto;
+  position: relative;
+  z-index: 2;
+}
+
+.features-section-title {
+  font-size: clamp(2rem, 3.5vw, 2.85rem);
+  font-weight: 800;
+  color: var(--color-navy);
+  letter-spacing: -0.025em;
+  margin-bottom: 0.85rem;
+}
+
+.features-section-subtitle {
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+/* ============================================================
+   SCHEMATIC AREA
+   ============================================================ */
+.schematic-viewport-wrapper {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  z-index: 2;
+}
+
+.schematic-svg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.schematic-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.schematic-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Feature Card Nodes */
+.feature-node-card {
+  display: flex;
+  gap: 1.2rem;
+  padding: 1.4rem;
+  border-radius: 16px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(30, 64, 175, 0.06);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+  z-index: 4;
+}
+
+.feature-node-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(30, 64, 175, 0.28);
+  box-shadow: 0 12px 32px rgba(30, 64, 175, 0.12);
+}
+
+.node-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.node-icon-box.color-blue {
+  background: rgba(30, 64, 175, 0.08);
+  color: var(--color-royal);
+  border: 1.5px solid rgba(30, 64, 175, 0.18);
+}
+
+.node-icon-box.color-emerald {
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--color-sky);
+  border: 1.5px solid rgba(37, 99, 235, 0.2);
+}
+
+.node-content h4 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.01em;
+}
+
+.node-content p {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Center Image Area */
+.schematic-center-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  min-height: 420px;
+}
+
+.hud-radar-background {
+  position: absolute;
+  width: 92%;
+  aspect-ratio: 1/1;
+  border: 1.5px dashed rgba(30, 64, 175, 0.12);
+  border-radius: 50%;
+  animation: spin 60s linear infinite;
+  pointer-events: none;
+}
+
+.hud-radar-background::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  border: 1.5px dashed rgba(37, 99, 235, 0.08);
+  border-radius: 50%;
+  animation: spin 30s linear reverse infinite;
+}
+
+.center-schematic-img {
+  width: 85%;
+  height: auto;
+  max-height: 380px;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 35px rgba(30, 64, 175, 0.18));
+  z-index: 2;
+  position: relative;
+  user-select: none;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   RESPONSIVE DESIGN
+   ============================================================ */
+@media (max-width: 992px) {
+  .prod-features-section {
+    padding: 5rem 0;
+  }
+
+  .features-header {
+    margin-bottom: 3rem;
+  }
+
+  .schematic-layout-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .schematic-center-visual {
+    grid-row: 1; /* Central image placed first on mobile/tablet */
+    min-height: auto;
+    padding: 1rem 0;
+  }
+
+  .center-schematic-img {
+    max-height: 280px;
+    width: 60%;
+  }
+
+  .schematic-col {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .center-schematic-img {
+    width: 80%;
+  }
+
+  .feature-node-card {
+    padding: 1.15rem;
+  }
+
+  .node-icon-box {
+    width: 40px;
+    height: 40px;
+  }
+}
