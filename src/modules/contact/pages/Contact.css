@@ -737,3 +737,89 @@
 @media (max-width: 480px) {
   .contact-page-container { padding: 90px 0 50px; }
 }
+
+/* ==========================================
+   CONTACT FORM SUBMISSION STATES
+========================================== */
+
+.cyber-btn-submit {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.cyber-btn-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.cyber-btn-submit.is-submitting {
+  box-shadow: 0 0 22px rgba(56, 152, 239, 0.25);
+}
+
+.btn-status-loader,
+.btn-status-idle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 11px;
+}
+
+.spinner-icon {
+  animation: navtechFormSpin 0.8s linear infinite;
+}
+
+@keyframes navtechFormSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.form-submit-panel {
+  width: 100%;
+}
+
+.form-banner-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 15px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.success-banner {
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.error-banner {
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.banner-txt {
+  flex: 1;
+  min-width: 0;
+}
+
+.banner-txt h4 {
+  margin: 0 0 5px;
+}
+
+.banner-txt p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.banner-icon-success {
+  color: #16a34a;
+  flex-shrink: 0;
+}
+
+.banner-icon-error {
+  color: #dc2626;
+  flex-shrink: 0;
+}
