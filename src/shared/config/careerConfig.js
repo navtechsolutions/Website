@@ -8,7 +8,7 @@
 
 export const CAREER_CONFIG = {
   // Replace the empty string below with your official Google Form URL (e.g. "https://forms.gle/your-form-id")
-  applicationFormUrl: '',
+  applicationFormUrl: 'https://forms.gle/mZKFT7pDcQvvo6fx5',
 
   programDuration: '3 Months',
 
