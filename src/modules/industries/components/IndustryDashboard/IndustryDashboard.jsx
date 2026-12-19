@@ -46,7 +46,7 @@ const IndustryDashboard = ({ dashboard, title }) => {
             {/* ===== DASHBOARD IMAGE ===== */}
             {/* Replaceable screenshot inside the frame. Edit 'dashboard.image' path in data source to replace. */}
             <img 
-              src={dashboard.image} 
+              src="/images/software/dashboard-showcase.png" 
               alt={`${title} Fleet Dashboard`} 
               className="ind-dashboard-screenshot"
               loading="lazy"
