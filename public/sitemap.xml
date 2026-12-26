@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <!-- Homepage -->
+    <url>
+        <loc>https://navtechsolutions.site/</loc>
+    </url>
+
+    <!-- Company pages -->
+    <url>
+        <loc>https://navtechsolutions.site/about</loc>
+    </url>
+    <url>
+        <loc>https://navtechsolutions.site/contact</loc>
+    </url>
+    <url>
+        <loc>https://navtechsolutions.site/career</loc>
+    </url>
+
+    <!-- Product pages -->
+    <url>
+        <loc>https://www.navtechsolutions.site/products/ts101basic-4g</loc>
+    </url>
+
+    <!-- Industry pages -->
+    <url>
+        <loc>https://www.navtechsolutions.site/industries/logistics</loc>
+    </url>
+
+     <url>
+        <loc>https://www.navtechsolutions.site/blog</loc>
+    </url>
+
+</urlset>
